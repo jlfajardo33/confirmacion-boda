@@ -1,384 +1,557 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Confirmación de asistencia | Daniela &amp; José</title>
-  <meta name="description" content="Confirma tu asistencia a la boda de Daniela y José, el 13 de marzo de 2027.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#c46a4a">
+  <title>Confirmación de asistencia | José & Daniela</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
       --terracota: #c46a4a;
-      --terracota-hover: #aa593f;
-      --dorado: #d6b36a;
+      --terracota-oscuro: #a95136;
+      --terracota-soft: #e6b8a2;
       --arena: #f7f3ef;
+      --blanco: #fff;
       --texto: #3a2f2a;
-      --suave: #7c6a60;
-      --borde: #e8ded4;
-      --olivo: #6b7b3f;
-      --radio: 1.2rem;
-      --sombra: 0 12px 35px rgba(58,47,42,.10);
+      --dorado: #d6b36a;
+      --gris: #81746e;
     }
 
-    * { box-sizing: border-box; }
-    html { min-height: 100%; }
-    body {
+    * {
+      box-sizing: border-box;
       margin: 0;
+      padding: 0;
+    }
+
+    body {
       min-height: 100vh;
-      padding: 24px 16px;
+      padding: 25px 15px;
       display: flex;
       align-items: center;
       justify-content: center;
-      background:
-        radial-gradient(ellipse at top left, rgba(214,179,106,.13), transparent 34%),
-        radial-gradient(ellipse at bottom right, rgba(196,106,74,.10), transparent 34%),
-        var(--arena);
+      font-family: 'Poppins', sans-serif;
       color: var(--texto);
-      font-family: "Poppins", system-ui, sans-serif;
-      font-weight: 300;
+      background:
+        radial-gradient(circle at top left, #eed9cd 0, transparent 35%),
+        radial-gradient(circle at bottom right, #ead4c5 0, transparent 35%),
+        var(--arena);
     }
 
-    .pagina { width: 100%; max-width: 540px; margin: auto; }
-    .tarjeta {
-      position: relative;
+    .contenedor {
+      width: 100%;
+      max-width: 520px;
+      background: var(--blanco);
+      border-radius: 22px;
       overflow: hidden;
-      background: rgba(255,255,255,.94);
-      border: 1px solid var(--borde);
-      border-radius: 1.6rem;
-      padding: clamp(25px, 6vw, 42px);
+      box-shadow: 0 15px 45px rgba(80, 48, 35, .13);
+      border: 1px solid rgba(214, 179, 106, .45);
+    }
+
+    .encabezado {
       text-align: center;
-      box-shadow: var(--sombra);
+      padding: 42px 25px 30px;
+      background: linear-gradient(145deg, #c46a4a, #ad563b);
+      color: white;
+      position: relative;
     }
-    .adorno {
-      width: 74px;
-      height: 2px;
-      margin: 0 auto 20px;
-      background: linear-gradient(90deg, transparent, var(--dorado), var(--terracota), transparent);
-    }
-    .iniciales {
-      color: var(--terracota);
-      font-size: .72rem;
-      letter-spacing: .28em;
-      text-transform: uppercase;
-      font-weight: 500;
-      margin: 0 0 10px;
-    }
-    h1 {
-      color: var(--terracota);
-      font-family: "Great Vibes", cursive;
-      font-size: clamp(2.8rem, 11vw, 4rem);
-      line-height: 1.1;
-      font-weight: 400;
-      margin: 0;
-    }
-    .fecha {
-      color: var(--suave);
-      font-size: .78rem;
-      letter-spacing: .12em;
-      margin: 12px 0 24px;
-    }
-    .mensaje {
-      max-width: 420px;
-      margin: 0 auto 26px;
-      line-height: 1.9;
-      font-size: .94rem;
-    }
-    .mensaje strong { color: var(--terracota); font-weight: 500; }
-    .separador {
-      width: 48px;
+
+    .encabezado::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 10%;
+      width: 80%;
       height: 1px;
       background: var(--dorado);
-      margin: 0 auto 25px;
     }
-    h2 {
-      font-size: 1.05rem;
-      font-weight: 500;
-      margin: 0 0 18px;
+
+    .iniciales {
+      font-family: 'Great Vibes', cursive;
+      font-size: 64px;
+      line-height: 1.2;
+      color: #fff4e8;
     }
-    form { text-align: left; display: flex; flex-direction: column; gap: 17px; }
-    .campo { display: flex; flex-direction: column; gap: 8px; }
-    label, .etiqueta {
+
+    .fecha {
+      margin-top: 9px;
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #f5dfc9;
+    }
+
+    .contenido {
+      padding: 32px 30px 35px;
+    }
+
+    .titulo {
+      text-align: center;
+      font-family: 'Great Vibes', cursive;
+      font-size: 43px;
+      color: var(--terracota);
+      font-weight: normal;
+      margin-bottom: 8px;
+    }
+
+    .descripcion {
+      text-align: center;
+      color: var(--gris);
+      font-size: 13px;
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+
+    .campo {
+      margin-bottom: 21px;
+    }
+
+    .campo label,
+    .etiqueta {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 9px;
       color: var(--texto);
-      font-size: .86rem;
-      font-weight: 500;
     }
-    input[type="text"], input[type="number"] {
+
+    input[type="text"],
+    input[type="number"] {
       width: 100%;
-      min-height: 49px;
-      border: 1px solid var(--borde);
-      border-radius: .85rem;
-      background: #fff;
-      padding: 12px 14px;
-      color: var(--texto);
-      font: inherit;
-      font-size: .92rem;
+      padding: 14px 15px;
+      border: 1px solid #e4d8d0;
+      border-radius: 10px;
       outline: none;
-      transition: border-color .2s, box-shadow .2s;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--texto);
+      background: #fffdfb;
+      transition: border .2s, box-shadow .2s;
     }
+
     input:focus {
       border-color: var(--terracota);
-      box-shadow: 0 0 0 3px rgba(196,106,74,.12);
+      box-shadow: 0 0 0 3px rgba(196, 106, 74, .12);
     }
-    .opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .opcion { position: relative; }
+
+    .opciones {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .opcion {
+      position: relative;
+    }
+
     .opcion input {
       position: absolute;
       opacity: 0;
-      width: 1px;
-      height: 1px;
+      pointer-events: none;
     }
+
     .opcion label {
-      min-height: 54px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 12px 10px;
-      border: 1px solid var(--borde);
-      border-radius: .85rem;
-      background: #fff;
+      min-height: 54px;
+      padding: 12px 8px;
+      border: 1px solid #e4d8d0;
+      border-radius: 10px;
       text-align: center;
-      cursor: pointer;
-      font-size: .82rem;
-      font-weight: 400;
-      transition: .2s ease;
-    }
-    .opcion label::before {
-      content: "";
-      width: 16px;
-      height: 16px;
-      flex: 0 0 16px;
-      border: 1px solid #c9b9ae;
-      border-radius: 50%;
-      background: white;
-    }
-    .opcion input:checked + label {
-      border-color: var(--terracota);
-      background: #fcf4f0;
-      color: var(--terracota-hover);
-      box-shadow: inset 0 0 0 1px var(--terracota);
-    }
-    .opcion input:checked + label::before {
-      border: 5px solid var(--terracota);
-    }
-    .opcion input:focus-visible + label {
-      outline: 3px solid rgba(196,106,74,.25);
-      outline-offset: 2px;
-    }
-    .ayuda { margin: 0; color: var(--suave); font-size: .76rem; line-height: 1.6; }
-    .cantidad-oculta { display: none !important; }
-    .botones { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 5px; }
-    button {
-      min-height: 49px;
-      border-radius: 999px;
-      padding: 12px 16px;
-      font: inherit;
-      font-size: .88rem;
+      font-size: 12px;
       font-weight: 500;
       cursor: pointer;
-      transition: transform .2s, background .2s, opacity .2s;
+      transition: all .2s;
+      background: #fffdfb;
     }
-    button:hover { transform: translateY(-1px); }
-    button:disabled { opacity: .65; cursor: wait; transform: none; }
-    .btn-aceptar { border: 1px solid var(--terracota); background: var(--terracota); color: #fff; }
-    .btn-aceptar:hover { background: var(--terracota-hover); }
-    .btn-cancelar { border: 1px solid var(--terracota); background: #fff; color: var(--terracota); }
-    .estado {
-      display: none;
-      margin: 18px 0 0;
-      padding: 13px 14px;
-      border-radius: .85rem;
-      font-size: .85rem;
-      line-height: 1.6;
-      text-align: center;
-    }
-    .estado.visible { display: block; }
-    .estado.exito { background: #f0f3e9; color: #4d602d; }
-    .estado.error { background: #fff0ed; color: #963f2d; }
-    footer { margin-top: 22px; color: var(--suave); font-size: .78rem; text-align: center; line-height: 1.8; }
-    footer .firma { color: var(--terracota); font-family: "Great Vibes", cursive; font-size: 1.8rem; }
-    .corazon { color: var(--terracota); }
 
-    @media (max-width: 380px) {
-      body { padding: 12px 9px; }
-      .tarjeta { padding: 25px 18px; border-radius: 1.2rem; }
-      .opciones, .botones { grid-template-columns: 1fr; }
+    .opcion input:checked + label {
+      background: #f8e9e1;
+      border-color: var(--terracota);
+      color: var(--terracota-oscuro);
+      box-shadow: inset 0 0 0 1px var(--terracota);
     }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { transition: none !important; }
+
+    .opcion input:focus-visible + label {
+      outline: 2px solid var(--terracota);
+      outline-offset: 3px;
+    }
+
+    #campoInvitados {
+      transition: opacity .2s;
+    }
+
+    .nota {
+      color: var(--gris);
+      font-size: 11px;
+      margin-top: 7px;
+    }
+
+    .botones {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 14px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s;
+    }
+
+    .btn-cancelar {
+      color: var(--terracota);
+      background: #f7eee9;
+    }
+
+    .btn-aceptar {
+      color: white;
+      background: var(--terracota);
+    }
+
+    button:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(.96);
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    .pie {
+      text-align: center;
+      padding: 17px;
+      background: #fcf8f5;
+      color: var(--gris);
+      font-size: 10px;
+      letter-spacing: .5px;
+    }
+
+    .mensaje {
+      display: none;
+      text-align: center;
+      padding: 25px 10px 10px;
+    }
+
+    .mensaje .icono {
+      width: 65px;
+      height: 65px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px;
+      border-radius: 50%;
+      background: #edf5ec;
+      color: #54834e;
+      font-size: 30px;
+    }
+
+    .mensaje h2 {
+      color: var(--terracota);
+      font-family: 'Great Vibes', cursive;
+      font-size: 38px;
+      font-weight: normal;
+      margin-bottom: 10px;
+    }
+
+    .mensaje p {
+      color: var(--gris);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .mensaje .btn-volver {
+      margin-top: 22px;
+      width: 100%;
+      color: white;
+      background: var(--terracota);
+    }
+
+    .separador {
+      width: 55px;
+      height: 2px;
+      margin: 18px auto;
+      background: var(--dorado);
+    }
+
+    @media(max-width: 380px) {
+      .contenido {
+        padding: 27px 20px;
+      }
+
+      .titulo {
+        font-size: 38px;
+      }
+
+      .iniciales {
+        font-size: 56px;
+      }
+
+      .opciones {
+        gap: 8px;
+      }
     }
   </style>
 </head>
+
 <body>
-  <main class="pagina">
-    <article class="tarjeta">
-      <div class="adorno" aria-hidden="true"></div>
-      <p class="iniciales">Daniela &amp; José</p>
-      <h1>¡Nos encantaría<br>contar contigo!</h1>
-      <p class="fecha">13 DE MARZO DE 2027</p>
 
-      <p class="mensaje">
-        ¡Pronto será nuestro gran día! Estamos emocionados por celebrar el comienzo de esta nueva etapa y nos haría muy felices compartirla contigo.
-        <br><br>
-        Tu compañía hará que este recuerdo sea aún más especial.
-        <br>
-        <strong>¿Nos acompañas?</strong>
-      </p>
+  <main class="contenedor">
 
-      <div class="separador" aria-hidden="true"></div>
-      <h2>Confirma tu asistencia</h2>
+    <header class="encabezado">
+      <div class="iniciales">J & D</div>
+      <div class="fecha">13 · Marzo · 2027</div>
+    </header>
 
-      <form id="rsvp" novalidate>
-        <div class="campo">
-          <label for="nombre">Nombre de quien confirma</label>
-          <input id="nombre" name="nombre" type="text" placeholder="Escribe tu nombre completo" autocomplete="name" maxlength="120" required>
-        </div>
+    <section class="contenido">
 
-        <div class="campo">
-          <span class="etiqueta">¿Podrás acompañarnos?</span>
-          <div class="opciones">
-            <div class="opcion">
-              <input id="si" name="asistencia" type="radio" value="Confirmo asistencia" required>
-              <label for="si">♡ Sí, asistiré</label>
-            </div>
-            <div class="opcion">
-              <input id="no" name="asistencia" type="radio" value="No podré asistir" required>
-              <label for="no">No podré asistir</label>
+      <div id="formularioContenido">
+        <h1 class="titulo">Confirmación de asistencia</h1>
+
+        <div class="separador"></div>
+
+        <p class="descripcion">
+          Nos encantaría compartir este día tan especial contigo.
+          Por favor, confirma tu asistencia completando el siguiente formulario.
+        </p>
+
+        <form id="formConfirmacion">
+
+          <input type="hidden" name="origen" value="confirmacion">
+
+          <div class="campo">
+            <label for="nombre">Nombre completo</label>
+            <input
+              type="text"
+              id="nombre"
+              name="nombre"
+              placeholder="Escribe tu nombre completo"
+              autocomplete="name"
+              required
+              maxlength="100"
+            >
+          </div>
+
+          <div class="campo">
+            <span class="etiqueta">¿Podrás acompañarnos?</span>
+
+            <div class="opciones">
+              <div class="opcion">
+                <input
+                  type="radio"
+                  id="si"
+                  name="Asistencia"
+                  value="Confirmo asistencia"
+                  required
+                >
+                <label for="si">¡Sí, ahí estaré!</label>
+              </div>
+
+              <div class="opcion">
+                <input
+                  type="radio"
+                  id="no"
+                  name="Asistencia"
+                  value="No podré asistir"
+                  required
+                >
+                <label for="no">No podré asistir</label>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div class="campo" id="campoCantidad">
-          <label for="invitados">Cantidad total de invitados confirmados</label>
-          <input id="invitados" name="invitados" type="number" min="1" max="30" step="1" value="1" inputmode="numeric" required>
-          <p class="ayuda">Incluye a todas las personas que asistirán en tu grupo, contando contigo.</p>
-        </div>
+          <div class="campo" id="campoInvitados">
+            <label for="invitados">Cantidad de invitados confirmados</label>
+            <input
+              type="number"
+              id="invitados"
+              name="Invitados"
+              min="1"
+              max="20"
+              value="1"
+              required
+            >
+            <p class="nota">
+              Inclúyete en el total de personas que asistirán.
+            </p>
+          </div>
 
-        <div class="botones">
-          <button class="btn-aceptar" id="btnAceptar" type="submit">Aceptar</button>
-          <button class="btn-cancelar" id="btnCancelar" type="button">Cancelar</button>
-        </div>
-      </form>
+          <div class="botones">
+            <button type="reset" class="btn-cancelar">
+              Cancelar
+            </button>
 
-      <div id="estado" class="estado" role="status" aria-live="polite"></div>
-    </article>
+            <button type="submit" class="btn-aceptar" id="btnEnviar">
+              Aceptar
+            </button>
+          </div>
 
-    <footer>
-      Con mucho cariño,
-      <div class="firma">Daniela &amp; José <span class="corazon">♥</span></div>
-      Gracias por ser parte de nuestra historia.
+        </form>
+      </div>
+
+      <div class="mensaje" id="mensajeExito">
+        <div class="icono">✓</div>
+        <h2>¡Muchas gracias!</h2>
+        <div class="separador"></div>
+        <p id="textoExito">
+          Hemos recibido tu solicitud de confirmación.
+          ¡Esperamos compartir este día contigo!
+        </p>
+        <button class="btn-volver" id="btnNuevaRespuesta">
+          Volver
+        </button>
+      </div>
+
+      <div class="mensaje" id="mensajeError">
+        <div class="icono" style="background:#f9e9e5;color:#a95136;">!</div>
+        <h2>Algo salió mal</h2>
+        <p>
+          No pudimos enviar tu respuesta. Revisa tu conexión e inténtalo nuevamente.
+        </p>
+        <button class="btn-volver" id="btnReintentar">
+          Intentar nuevamente
+        </button>
+      </div>
+
+    </section>
+
+    <footer class="pie">
+      CON CARIÑO, JOSÉ & DANIELA
     </footer>
+
   </main>
 
   <script>
-    // Se reutiliza la URL de Google Apps Script de la invitación original.
-    const RSVP_URL = "https://script.google.com/macros/s/AKfycbxGR0W0kSjmVpVmfsq7F_YHqm2S_LDp-_aa7SsILwZjZ4xgnNOJBRhf6_RYL21rxJzO/exec";
+    const SCRIPT_URL =
+      "https://script.google.com/macros/s/AKfycbxGR0W0kSjmVpVmfsq7F_YHqm2S_LDp-_aa7SsILwZjZ4xgnNOJBRhf6_RYL21rxJzO/exec";
 
-    const form = document.getElementById("rsvp");
-    const nombre = document.getElementById("nombre");
-    const cantidad = document.getElementById("invitados");
-    const campoCantidad = document.getElementById("campoCantidad");
-    const btnAceptar = document.getElementById("btnAceptar");
-    const btnCancelar = document.getElementById("btnCancelar");
-    const estado = document.getElementById("estado");
-    const radios = [...document.querySelectorAll('input[name="asistencia"]')];
+    const form = document.getElementById("formConfirmacion");
+    const campoInvitados = document.getElementById("campoInvitados");
+    const inputInvitados = document.getElementById("invitados");
+    const btnEnviar = document.getElementById("btnEnviar");
 
-    function seleccionAsistencia() {
-      return document.querySelector('input[name="asistencia"]:checked')?.value || "";
-    }
+    const formularioContenido = document.getElementById("formularioContenido");
+    const mensajeExito = document.getElementById("mensajeExito");
+    const mensajeError = document.getElementById("mensajeError");
+    const textoExito = document.getElementById("textoExito");
 
-    function actualizarCantidad() {
-      const noAsiste = seleccionAsistencia() === "No podré asistir";
-      campoCantidad.classList.toggle("cantidad-oculta", noAsiste);
-      cantidad.disabled = noAsiste;
-      cantidad.required = !noAsiste;
-      if (noAsiste) cantidad.value = "0";
-      else if (!cantidad.value || Number(cantidad.value) < 1) cantidad.value = "1";
-    }
+    // Mostrar u ocultar cantidad de invitados según asistencia
+    document.querySelectorAll('input[name="Asistencia"]').forEach(radio => {
+      radio.addEventListener("change", () => {
+        const noAsiste = document.getElementById("no").checked;
 
-    function mostrarEstado(mensaje, tipo) {
-      estado.textContent = mensaje;
-      estado.className = "estado visible " + tipo;
-    }
-
-    radios.forEach(radio => radio.addEventListener("change", () => {
-      actualizarCantidad();
-      estado.className = "estado";
-    }));
-
-    btnCancelar.addEventListener("click", () => {
-      form.reset();
-      cantidad.value = "1";
-      actualizarCantidad();
-      estado.className = "estado";
-      nombre.focus();
+        campoInvitados.style.display = noAsiste ? "none" : "block";
+        inputInvitados.required = !noAsiste;
+        inputInvitados.value = noAsiste ? "0" : "1";
+      });
     });
+
+    // Restaurar formulario al cancelar
+    form.addEventListener("reset", () => {
+      setTimeout(() => {
+        campoInvitados.style.display = "block";
+        inputInvitados.required = true;
+        inputInvitados.value = "1";
+      }, 0);
+    });
+
+    function mostrarError() {
+      formularioContenido.style.display = "none";
+      mensajeExito.style.display = "none";
+      mensajeError.style.display = "block";
+    }
+
+    function mostrarExito(asistencia) {
+      formularioContenido.style.display = "none";
+      mensajeError.style.display = "none";
+      mensajeExito.style.display = "block";
+
+      textoExito.textContent = asistencia === "Confirmo asistencia"
+        ? "¡Tu solicitud de confirmación fue enviada! Nos alegra mucho que puedas acompañarnos."
+        : "Gracias por avisarnos. Lamentamos que no puedas acompañarnos, pero agradecemos mucho tu respuesta.";
+    }
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
-      estado.className = "estado";
 
-      const asistencia = seleccionAsistencia();
-      const nombreLimpio = nombre.value.trim();
-      const numInvitados = asistencia === "No podré asistir" ? 0 : Number(cantidad.value);
+      if (!form.reportValidity()) return;
 
-      if (!nombreLimpio) {
-        nombre.focus();
-        mostrarEstado("Por favor, escribe tu nombre para identificar tu respuesta.", "error");
-        return;
+      const asistencia = form.querySelector(
+        'input[name="Asistencia"]:checked'
+      )?.value;
+
+      if (!asistencia) return;
+
+      if (asistencia === "Confirmo asistencia") {
+        const cantidad = Number(inputInvitados.value);
+
+        if (!Number.isInteger(cantidad) || cantidad < 1 || cantidad > 20) {
+          inputInvitados.setCustomValidity(
+            "Ingresa una cantidad entre 1 y 20."
+          );
+          inputInvitados.reportValidity();
+          return;
+        }
       }
-      if (!asistencia) {
-        mostrarEstado("Por favor, selecciona si podrás acompañarnos.", "error");
-        return;
-      }
-      if (asistencia === "Confirmo asistencia" &&
-          (!Number.isInteger(numInvitados) || numInvitados < 1 || numInvitados > 30)) {
-        cantidad.focus();
-        mostrarEstado("Indica una cantidad válida de invitados (de 1 a 30).", "error");
-        return;
+
+      inputInvitados.setCustomValidity("");
+
+      // Garantizar cero invitados cuando no asiste
+      if (asistencia === "No podré asistir") {
+        inputInvitados.value = "0";
       }
 
-      const datos = new FormData();
-      datos.append("nombre", nombreLimpio);
-      datos.append("asistencia", asistencia);
-      datos.append("invitados", String(numInvitados));
-
-      btnAceptar.disabled = true;
-      btnAceptar.textContent = "Enviando…";
-      btnCancelar.disabled = true;
+      btnEnviar.disabled = true;
+      btnEnviar.textContent = "Enviando...";
 
       try {
-        // Nota: no-cors permite enviar al Apps Script sin leer su respuesta.
-        // Por eso el navegador no puede verificar que la hoja haya guardado la fila.
-        await fetch(RSVP_URL, {
+        const datos = new FormData(form);
+
+        // Envío compatible con Google Apps Script.
+        // no-cors impide leer la respuesta del servidor.
+        await fetch(SCRIPT_URL, {
           method: "POST",
           mode: "no-cors",
           body: datos
         });
 
-        form.innerHTML = `
-          <div style="text-align:center;padding:10px 0 4px">
-            <div style="font-size:2.5rem;color:var(--olivo)">♡</div>
-            <h2 style="color:var(--terracota);margin-bottom:10px">¡Gracias por responder!</h2>
-            <p style="font-size:.9rem;line-height:1.8;margin:0">
-              Tu respuesta fue enviada. Nos hace mucha ilusión compartir este día contigo.
-            </p>
-            <button class="btn-cancelar" type="button" id="btnOtraRespuesta" style="margin-top:20px;width:100%">Volver al formulario</button>
-          </div>`;
-        document.getElementById("btnOtraRespuesta").addEventListener("click", () => location.reload());
+        mostrarExito(asistencia);
+
       } catch (error) {
-        btnAceptar.disabled = false;
-        btnAceptar.textContent = "Aceptar";
-        btnCancelar.disabled = false;
-        mostrarEstado("No se pudo enviar la respuesta. Revisa tu conexión e inténtalo de nuevo.", "error");
+        console.error("Error al enviar:", error);
+        mostrarError();
+
+      } finally {
+        btnEnviar.disabled = false;
+        btnEnviar.textContent = "Aceptar";
       }
     });
 
-    actualizarCantidad();
+    document.getElementById("btnNuevaRespuesta").addEventListener("click", () => {
+      form.reset();
+      formularioContenido.style.display = "block";
+      mensajeExito.style.display = "none";
+      mensajeError.style.display = "none";
+    });
+
+    document.getElementById("btnReintentar").addEventListener("click", () => {
+      formularioContenido.style.display = "block";
+      mensajeError.style.display = "none";
+    });
   </script>
+
 </body>
 </html>
