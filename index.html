@@ -15,12 +15,12 @@
     :root {
       --terracota: #c46a4a;
       --terracota-oscuro: #a95136;
-      --terracota-soft: #e6b8a2;
       --arena: #f7f3ef;
       --blanco: #fff;
       --texto: #3a2f2a;
       --dorado: #d6b36a;
       --gris: #81746e;
+      --whatsapp: #25d366;
     }
 
     * {
@@ -31,7 +31,7 @@
 
     body {
       min-height: 100vh;
-      padding: 25px 15px;
+      padding: 25px 15px 90px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -183,10 +183,6 @@
       outline-offset: 3px;
     }
 
-    #campoInvitados {
-      transition: opacity .2s;
-    }
-
     .nota {
       color: var(--gris);
       font-size: 11px;
@@ -287,6 +283,39 @@
       background: var(--dorado);
     }
 
+    /* Botón flotante de WhatsApp */
+    .whatsapp-flotante {
+      position: fixed;
+      z-index: 1000;
+      bottom: 22px;
+      right: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 19px 12px 14px;
+      border-radius: 50px;
+      background: var(--whatsapp);
+      color: white;
+      text-decoration: none;
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, .2);
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .whatsapp-flotante:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, .25);
+    }
+
+    .whatsapp-flotante svg {
+      width: 25px;
+      height: 25px;
+      fill: white;
+      flex-shrink: 0;
+    }
+
     @media(max-width: 380px) {
       .contenido {
         padding: 27px 20px;
@@ -302,6 +331,11 @@
 
       .opciones {
         gap: 8px;
+      }
+
+      .whatsapp-flotante {
+        right: 14px;
+        bottom: 14px;
       }
     }
   </style>
@@ -406,10 +440,7 @@
         <div class="icono">✓</div>
         <h2>¡Muchas gracias!</h2>
         <div class="separador"></div>
-        <p id="textoExito">
-          Hemos recibido tu solicitud de confirmación.
-          ¡Esperamos compartir este día contigo!
-        </p>
+        <p id="textoExito"></p>
         <button class="btn-volver" id="btnNuevaRespuesta">
           Volver
         </button>
@@ -419,7 +450,7 @@
         <div class="icono" style="background:#f9e9e5;color:#a95136;">!</div>
         <h2>Algo salió mal</h2>
         <p>
-          No pudimos enviar tu respuesta. Revisa tu conexión e inténtalo nuevamente.
+          No pudimos completar el intento de envío. Revisa tu conexión e inténtalo nuevamente.
         </p>
         <button class="btn-volver" id="btnReintentar">
           Intentar nuevamente
@@ -433,6 +464,20 @@
     </footer>
 
   </main>
+
+  <!-- Botón permanente de WhatsApp -->
+  <a
+    class="whatsapp-flotante"
+    href="https://wa.me/50498049723?text=Hola%2C%20Jos%C3%A9%20y%20Daniela.%20Quiero%20confirmar%20mi%20asistencia%20a%20su%20boda.%20Mi%20nombre%20es%3A%20____.%20Mi%20respuesta%20es%3A%20____."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Confirmar asistencia por WhatsApp"
+  >
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16.02 3C8.86 3 3.04 8.81 3.04 15.97c0 2.29.6 4.52 1.75 6.49L3 29l6.72-1.76a13 13 0 0 0 6.29 1.61h.01C23.17 28.85 29 23.04 29 15.88c0-3.47-1.35-6.73-3.81-9.19A12.9 12.9 0 0 0 16.02 3zm0 23.66h-.01c-1.97 0-3.9-.53-5.59-1.53l-.4-.24-3.99 1.05 1.06-3.89-.26-.4a10.64 10.64 0 0 1-1.64-5.68c0-5.89 4.8-10.69 10.7-10.69 2.85 0 5.53 1.11 7.54 3.13a10.6 10.6 0 0 1 3.12 7.55c0 5.9-4.8 10.7-10.53 10.7zm5.87-8.01c-.32-.16-1.89-.93-2.18-1.03-.29-.1-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.58-1.6-.95-.85-1.59-1.9-1.77-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.54-.71-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.08-1.11 2.63s1.14 3.05 1.3 3.26c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.53 1.81.68.76.24 1.45.21 2 .13.61-.09 1.89-.77 2.16-1.51.27-.74.27-1.37.19-1.51-.08-.13-.29-.21-.61-.37z"/>
+    </svg>
+    Confirmar por WhatsApp
+  </a>
 
   <script>
     const SCRIPT_URL =
@@ -448,7 +493,6 @@
     const mensajeError = document.getElementById("mensajeError");
     const textoExito = document.getElementById("textoExito");
 
-    // Mostrar u ocultar cantidad de invitados según asistencia
     document.querySelectorAll('input[name="Asistencia"]').forEach(radio => {
       radio.addEventListener("change", () => {
         const noAsiste = document.getElementById("no").checked;
@@ -459,7 +503,6 @@
       });
     });
 
-    // Restaurar formulario al cancelar
     form.addEventListener("reset", () => {
       setTimeout(() => {
         campoInvitados.style.display = "block";
@@ -509,7 +552,6 @@
 
       inputInvitados.setCustomValidity("");
 
-      // Garantizar cero invitados cuando no asiste
       if (asistencia === "No podré asistir") {
         inputInvitados.value = "0";
       }
@@ -520,8 +562,6 @@
       try {
         const datos = new FormData(form);
 
-        // Envío compatible con Google Apps Script.
-        // no-cors impide leer la respuesta del servidor.
         await fetch(SCRIPT_URL, {
           method: "POST",
           mode: "no-cors",
