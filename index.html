@@ -1,0 +1,702 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#c46a4a">
+  <title>Confirmación de asistencia | José & Daniela</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --terracota: #c46a4a;
+      --terracota-oscuro: #a95136;
+      --arena: #f7f3ef;
+      --blanco: #fff;
+      --texto: #3a2f2a;
+      --dorado: #d6b36a;
+      --gris: #81746e;
+      --whatsapp: #25d366;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 25px 15px 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Poppins', sans-serif;
+      color: var(--texto);
+      background:
+        radial-gradient(circle at top left, #eed9cd 0, transparent 35%),
+        radial-gradient(circle at bottom right, #ead4c5 0, transparent 35%),
+        var(--arena);
+    }
+
+    .contenedor {
+      width: 100%;
+      max-width: 520px;
+      background: var(--blanco);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 15px 45px rgba(80, 48, 35, .13);
+      border: 1px solid rgba(214, 179, 106, .45);
+    }
+
+    .encabezado {
+      text-align: center;
+      padding: 42px 25px 30px;
+      background: linear-gradient(145deg, #c46a4a, #ad563b);
+      color: white;
+      position: relative;
+    }
+
+    .encabezado::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 10%;
+      width: 80%;
+      height: 1px;
+      background: var(--dorado);
+    }
+
+    .iniciales {
+      font-family: 'Great Vibes', cursive;
+      font-size: 64px;
+      line-height: 1.2;
+      color: #fff4e8;
+    }
+
+    .fecha {
+      margin-top: 9px;
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #f5dfc9;
+    }
+
+    .contenido {
+      padding: 32px 30px 35px;
+    }
+
+    .titulo {
+      text-align: center;
+      font-family: 'Great Vibes', cursive;
+      font-size: 43px;
+      color: var(--terracota);
+      font-weight: normal;
+      margin-bottom: 8px;
+    }
+
+    .descripcion {
+      text-align: center;
+      color: var(--gris);
+      font-size: 13px;
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+
+    .campo {
+      margin-bottom: 21px;
+    }
+
+    .campo label,
+    .etiqueta {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 9px;
+      color: var(--texto);
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      padding: 14px 15px;
+      border: 1px solid #e4d8d0;
+      border-radius: 10px;
+      outline: none;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--texto);
+      background: #fffdfb;
+      transition: border .2s, box-shadow .2s;
+    }
+
+    input:focus {
+      border-color: var(--terracota);
+      box-shadow: 0 0 0 3px rgba(196, 106, 74, .12);
+    }
+
+    .opciones {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .opcion {
+      position: relative;
+    }
+
+    .opcion input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .opcion label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 54px;
+      padding: 12px 8px;
+      border: 1px solid #e4d8d0;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all .2s;
+      background: #fffdfb;
+    }
+
+    .opcion input:checked + label {
+      background: #f8e9e1;
+      border-color: var(--terracota);
+      color: var(--terracota-oscuro);
+      box-shadow: inset 0 0 0 1px var(--terracota);
+    }
+
+    .opcion input:focus-visible + label {
+      outline: 2px solid var(--terracota);
+      outline-offset: 3px;
+    }
+
+    .nota {
+      color: var(--gris);
+      font-size: 11px;
+      margin-top: 7px;
+    }
+
+    .botones {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 14px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s;
+    }
+
+    .btn-cancelar {
+      color: var(--terracota);
+      background: #f7eee9;
+    }
+
+    .btn-aceptar {
+      color: white;
+      background: var(--terracota);
+    }
+
+    button:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(.96);
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    .pie {
+      text-align: center;
+      padding: 17px;
+      background: #fcf8f5;
+      color: var(--gris);
+      font-size: 10px;
+      letter-spacing: .5px;
+    }
+
+    .mensaje {
+      display: none;
+      text-align: center;
+      padding: 25px 10px 10px;
+    }
+
+    .mensaje .icono {
+      width: 65px;
+      height: 65px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px;
+      border-radius: 50%;
+      background: #edf5ec;
+      color: #54834e;
+      font-size: 30px;
+    }
+
+    .mensaje h2 {
+      color: var(--terracota);
+      font-family: 'Great Vibes', cursive;
+      font-size: 38px;
+      font-weight: normal;
+      margin-bottom: 10px;
+    }
+
+    .mensaje p {
+      color: var(--gris);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .mensaje .btn-volver {
+      margin-top: 22px;
+      width: 100%;
+      color: white;
+      background: var(--terracota);
+    }
+
+    .separador {
+      width: 55px;
+      height: 2px;
+      margin: 18px auto;
+      background: var(--dorado);
+    }
+
+    /* Botón flotante de WhatsApp */
+    .whatsapp-flotante {
+      position: fixed;
+      z-index: 1000;
+      bottom: 22px;
+      right: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 19px 12px 14px;
+      border-radius: 50px;
+      background: var(--whatsapp);
+      color: white;
+      text-decoration: none;
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, .2);
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .whatsapp-flotante:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, .25);
+    }
+
+    .whatsapp-flotante svg {
+      width: 25px;
+      height: 25px;
+      fill: white;
+      flex-shrink: 0;
+    }
+
+    @media(max-width: 380px) {
+      .contenido {
+        padding: 27px 20px;
+      }
+
+      .titulo {
+        font-size: 38px;
+      }
+
+      .iniciales {
+        font-size: 56px;
+      }
+
+      .opciones {
+        gap: 8px;
+      }
+
+      .whatsapp-flotante {
+        right: 14px;
+        bottom: 14px;
+      }
+    }
+
+    /* Sección compacta de música */
+    .musica { margin: 0 30px 30px; padding: 20px 16px; text-align: center; background: var(--arena); border: 1px solid #e4d8d0; border-radius: 16px; }
+    .musica h2, .musica-modal h2 { font: normal 34px 'Great Vibes', cursive; color: var(--terracota); }
+    .musica p, .musica-modal p { font-size: 13px; line-height: 1.8; color: var(--gris); margin: 10px 0 16px; }
+    .musica-icono { color: var(--terracota); font-size: 28px; }
+    .btn-musica { background: linear-gradient(120deg, var(--terracota-oscuro), #91632d); color: white; min-width: 140px; }
+    .musica-modal { position: fixed; inset: 0; margin: auto; width: min(420px, calc(100% - 32px)); max-height: calc(100% - 32px); overflow: auto; border: 1px solid var(--dorado); border-radius: 20px; padding: 35px 24px 26px; text-align: center; color: var(--texto); background: var(--arena); box-shadow: 0 15px 45px #3a2f2a33; }
+    .musica-modal::backdrop { background: #3a2f2a99; }
+    .musica-cerrar { position: absolute; top: 7px; right: 9px; padding: 7px 12px; background: transparent; color: var(--terracota-oscuro); font-size: 23px; }
+    .spotify-link { display: flex; align-items: center; justify-content: center; gap: 9px; padding: 13px; border-radius: 10px; background: #16813d; color: white; text-decoration: none; font-size: 13px; font-weight: 600; }
+    .spotify-link svg { width: 23px; height: 23px; fill: currentColor; }
+    @media(max-width: 380px) { .musica { margin: 0 20px 25px; } }
+
+    .reservados { margin: 22px 20px 0; padding: 20px 16px; text-align: center; border: 1px solid var(--dorado); border-radius: 16px; background: var(--arena); }
+    .reservados h2 { font: normal 35px 'Great Vibes', cursive; color: var(--terracota-oscuro); }
+    .reservados p { font-size: 13px; line-height: 1.7; margin: 9px 0; }
+    .paleta { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; margin: 16px 0; }
+    .tono { font-size: 10px; line-height: 1.4; overflow-wrap: anywhere; }
+    .muestra { display: block; width: 100%; height: 35px; border-radius: 8px; border: 1px solid #3a2f2a33; margin-bottom: 5px; }
+    .cuenta-regalo { background: white; border: 1px solid #e4d8d0; border-radius: 12px; padding: 14px; margin: 12px 0; font-size: 12px; overflow-wrap: anywhere; }
+    .cuenta-regalo strong { display: block; margin: 5px 0; }
+    .cuenta-regalo .numero { font-size: 20px; letter-spacing: 1px; color: var(--terracota-oscuro); user-select: all; }
+
+    .solo-adultos .musica-icono { color: #d6b36a; }
+    .solo-adultos p { margin: 12px 0; }
+    .solo-adultos .agradecimiento { color: #a95136; font-style: italic; }
+    .solo-adultos .firma { font-family: 'Great Vibes', cursive; font-size: 30px; color: #c46a4a; margin-bottom: 0; }
+  </style>
+</head>
+
+<body>
+
+  <main class="contenedor">
+
+    <header class="encabezado">
+      <div class="iniciales">J & D</div>
+      <div class="fecha">13 · Marzo · 2027</div>
+    </header>
+
+    <section class="reservados" aria-labelledby="tituloReservados">
+      <h2 id="tituloReservados">Colores reservados</h2>
+      <p>Para mantener la armonía de nuestra celebración, hemos reservado especialmente los siguientes colores:</p>
+      <div class="paleta">
+        <div class="tono"><span class="muestra" style="background:#c46a4a"></span>Terracota</div>
+        <div class="tono"><span class="muestra" style="background:linear-gradient(90deg,#fff 0 33%,#f5f0df 33% 66%,#dfcbb1 66%)"></span>Blanco y derivados</div>
+        <div class="tono"><span class="muestra" style="background:#800020"></span>Borgoña / Burgundy</div>
+        <div class="tono"><span class="muestra" style="background:#73783b"></span>Verde olivo</div>
+      </div>
+      <p><strong>Les pedimos encarecidamente no utilizar estos colores en su vestimenta el día de nuestra boda.</strong> Esto incluye blanco, beige, blanco hueso, marfil, crema y cualquier tonalidad similar al blanco, así como las tonalidades de los demás colores reservados.</p>
+      <p>Agradecemos de corazón su comprensión y colaboración para cuidar cada detalle de este día tan especial.</p>
+    </section>
+
+    <section class="contenido">
+
+      <div id="formularioContenido">
+        <h1 class="titulo">Confirmación de asistencia</h1>
+
+        <div class="separador"></div>
+
+        <p class="descripcion">
+          Nos encantaría compartir este día tan especial contigo.
+          Por favor, confirma tu asistencia completando el siguiente formulario.
+        </p>
+
+        <form id="formConfirmacion">
+
+          <input type="hidden" name="origen" value="confirmacion">
+
+          <div class="campo">
+            <label for="nombre">Nombre completo</label>
+            <input
+              type="text"
+              id="nombre"
+              name="nombre"
+              placeholder="Escribe tu nombre completo"
+              autocomplete="name"
+              required
+              maxlength="100"
+            >
+          </div>
+
+          <div class="campo">
+            <span class="etiqueta">¿Podrás acompañarnos?</span>
+
+            <div class="opciones">
+              <div class="opcion">
+                <input
+                  type="radio"
+                  id="si"
+                  name="Asistencia"
+                  value="Confirmo asistencia"
+                  required
+                >
+                <label for="si">¡Sí, ahí estaré!</label>
+              </div>
+
+              <div class="opcion">
+                <input
+                  type="radio"
+                  id="no"
+                  name="Asistencia"
+                  value="No podré asistir"
+                  required
+                >
+                <label for="no">No podré asistir</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="campo" id="campoInvitados">
+            <label for="invitados">Cantidad de invitados confirmados</label>
+            <input
+              type="number"
+              id="invitados"
+              name="Invitados"
+              min="1"
+              max="20"
+              value="1"
+              required
+            >
+            <p class="nota">
+              Inclúyete en el total de personas que asistirán.
+            </p>
+          </div>
+
+          <div class="botones">
+            <button type="reset" class="btn-cancelar">
+              Cancelar
+            </button>
+
+            <button type="submit" class="btn-aceptar" id="btnEnviar">
+              Aceptar
+            </button>
+          </div>
+
+        </form>
+      </div>
+
+      <div class="mensaje" id="mensajeExito">
+        <div class="icono">✓</div>
+        <h2>¡Muchas gracias!</h2>
+        <div class="separador"></div>
+        <p id="textoExito"></p>
+        <button class="btn-volver" id="btnNuevaRespuesta">
+          Volver
+        </button>
+      </div>
+
+      <div class="mensaje" id="mensajeError">
+        <div class="icono" style="background:#f9e9e5;color:#a95136;">!</div>
+        <h2>Algo salió mal</h2>
+        <p>
+          No pudimos completar el intento de envío. Revisa tu conexión e inténtalo nuevamente.
+        </p>
+        <button class="btn-volver" id="btnReintentar">
+          Intentar nuevamente
+        </button>
+      </div>
+
+    </section>
+
+    <section class="musica" aria-labelledby="tituloMusica">
+      <div class="musica-icono" aria-hidden="true">♫</div>
+      <h2 id="tituloMusica">Una canción para nuestra boda</h2>
+      <p>¡Ayúdanos a crear la banda sonora de nuestro gran día!</p>
+      <button type="button" class="btn-musica" id="abrirMusica" aria-haspopup="dialog">Ver más</button>
+    </section>
+
+    <dialog class="musica-modal" id="modalMusica" aria-labelledby="tituloModalMusica">
+      <button type="button" class="musica-cerrar" id="cerrarMusica" aria-label="Cerrar" autofocus>×</button>
+      <div class="musica-icono" aria-hidden="true">♫</div>
+      <h2 id="tituloModalMusica">¡La música también la eliges tú!</h2>
+      <div class="separador"></div>
+      <p>Queremos que seas parte de nuestra celebración musical. Comparte esa canción que no puede faltar en nuestra boda y ayúdanos a crear una playlist llena de buenos recuerdos, alegría y mucho baile.</p>
+      <a class="spotify-link" href="https://open.spotify.com/playlist/0SNrfdxHjQJkjbeu6q5WWO?si=d5ODBYioROyhUNQGigyxxw&amp;utm_source=whatsapp&amp;pt=a2b325cee5fbe8b10e1d3259a3ec4b0f&amp;pi=5isA9uWeQgq-4" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm5.5 17.3a.75.75 0 0 1-1.03.25c-2.82-1.72-6.37-2.11-10.55-1.15a.75.75 0 0 1-.34-1.46c4.58-1.05 8.51-.6 11.67 1.33a.75.75 0 0 1 .25 1.03zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.23-1.99-8.15-2.56-11.97-1.4a.94.94 0 1 1-.55-1.8c4.36-1.32 9.78-.68 13.5 1.61.44.27.58.85.31 1.28zm.13-3.41C15.23 8.32 8.85 8.11 5.16 9.23a1.13 1.13 0 0 1-.66-2.16c4.24-1.29 11.29-1.04 15.75 1.61a1.13 1.13 0 0 1-1.15 1.94z"/></svg>
+        Agregar mi canción en Spotify
+      </a>
+    </dialog>
+
+    <section class="musica" aria-labelledby="tituloRegalos">
+      <div class="musica-icono" aria-hidden="true">♡</div>
+      <h2 id="tituloRegalos">Regalos</h2>
+      <p>Tu presencia es nuestro mejor regalo.</p>
+      <button type="button" class="btn-musica" id="abrirRegalos" aria-haspopup="dialog">Ver más</button>
+    </section>
+    <dialog class="musica-modal" id="modalRegalos" aria-labelledby="tituloModalRegalos">
+      <button type="button" class="musica-cerrar" id="cerrarRegalos" aria-label="Cerrar" autofocus>×</button>
+      <h2 id="tituloModalRegalos">Un detalle con cariño</h2>
+      <div class="separador"></div>
+      <p>Compartir este día contigo es nuestro mayor regalo. Si deseas tener un detalle con nosotros, agradeceremos con mucho cariño tu obsequio en efectivo o mediante transferencia bancaria.</p>
+      <div class="cuenta-regalo">BAC<strong>DANIELA MARIA GUZMAN PADILLA</strong>Número de cuenta<strong class="numero">743092511</strong></div>
+      <div class="cuenta-regalo">BAC<strong>JOSE LEONARDO FAJARDO ROMERO</strong>Número de cuenta<strong class="numero">748362371</strong></div>
+      <p>¡Gracias por acompañarnos en el comienzo de esta nueva etapa!</p>
+    </dialog>
+
+    <section class="musica solo-adultos" aria-labelledby="tituloAdultos">
+      <div class="musica-icono" aria-hidden="true">♡</div>
+      <h2 id="tituloAdultos">Una celebración para adultos</h2>
+      <div class="separador"></div>
+      <p>Sabemos lo especiales e importantes que son los pequeños de la familia. Sin embargo, en esta ocasión hemos decidido que nuestra boda sea una celebración exclusivamente para adultos.</p>
+      <p>Les pedimos, con mucho cariño, que nos acompañen sin niños, respetando la cantidad de personas indicadas en su invitación.</p>
+      <p>Deseamos que puedan disfrutar de una noche especial, llena de amor, alegría y momentos inolvidables junto a nosotros.</p>
+      <p class="agradecimiento">Agradecemos de todo corazón su comprensión y el cariño con el que nos acompañan en esta decisión.</p>
+      <p class="firma">José &amp; Daniela</p>
+    </section>
+
+    <footer class="pie">
+      CON CARIÑO, JOSÉ & DANIELA
+    </footer>
+
+  </main>
+
+  <!-- Botón permanente de WhatsApp -->
+  <a
+    class="whatsapp-flotante"
+    href="https://wa.me/50498049723?text=Hola%2C%20Jos%C3%A9%20y%20Daniela.%20Quiero%20confirmar%20mi%20asistencia%20a%20su%20boda.%20Mi%20nombre%20es%3A%20____.%20Mi%20respuesta%20es%3A%20____."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Confirmar asistencia por WhatsApp"
+  >
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16.02 3C8.86 3 3.04 8.81 3.04 15.97c0 2.29.6 4.52 1.75 6.49L3 29l6.72-1.76a13 13 0 0 0 6.29 1.61h.01C23.17 28.85 29 23.04 29 15.88c0-3.47-1.35-6.73-3.81-9.19A12.9 12.9 0 0 0 16.02 3zm0 23.66h-.01c-1.97 0-3.9-.53-5.59-1.53l-.4-.24-3.99 1.05 1.06-3.89-.26-.4a10.64 10.64 0 0 1-1.64-5.68c0-5.89 4.8-10.69 10.7-10.69 2.85 0 5.53 1.11 7.54 3.13a10.6 10.6 0 0 1 3.12 7.55c0 5.9-4.8 10.7-10.53 10.7zm5.87-8.01c-.32-.16-1.89-.93-2.18-1.03-.29-.1-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.58-1.6-.95-.85-1.59-1.9-1.77-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.54-.71-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.08-1.11 2.63s1.14 3.05 1.3 3.26c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.53 1.81.68.76.24 1.45.21 2 .13.61-.09 1.89-.77 2.16-1.51.27-.74.27-1.37.19-1.51-.08-.13-.29-.21-.61-.37z"/>
+    </svg>
+    Confirmar por WhatsApp
+  </a>
+
+  <script>
+    const SCRIPT_URL =
+      "https://script.google.com/macros/s/AKfycbxGR0W0kSjmVpVmfsq7F_YHqm2S_LDp-_aa7SsILwZjZ4xgnNOJBRhf6_RYL21rxJzO/exec";
+
+    const form = document.getElementById("formConfirmacion");
+    const campoInvitados = document.getElementById("campoInvitados");
+    const inputInvitados = document.getElementById("invitados");
+    const btnEnviar = document.getElementById("btnEnviar");
+
+    const formularioContenido = document.getElementById("formularioContenido");
+    const mensajeExito = document.getElementById("mensajeExito");
+    const mensajeError = document.getElementById("mensajeError");
+    const textoExito = document.getElementById("textoExito");
+
+    document.querySelectorAll('input[name="Asistencia"]').forEach(radio => {
+      radio.addEventListener("change", () => {
+        const noAsiste = document.getElementById("no").checked;
+
+        campoInvitados.style.display = noAsiste ? "none" : "block";
+        inputInvitados.required = !noAsiste;
+        inputInvitados.value = noAsiste ? "0" : "1";
+      });
+    });
+
+    form.addEventListener("reset", () => {
+      setTimeout(() => {
+        campoInvitados.style.display = "block";
+        inputInvitados.required = true;
+        inputInvitados.value = "1";
+      }, 0);
+    });
+
+    function mostrarError() {
+      formularioContenido.style.display = "none";
+      mensajeExito.style.display = "none";
+      mensajeError.style.display = "block";
+    }
+
+    function mostrarExito(asistencia) {
+      formularioContenido.style.display = "none";
+      mensajeError.style.display = "none";
+      mensajeExito.style.display = "block";
+
+      textoExito.textContent = asistencia === "Confirmo asistencia"
+        ? "¡Tu solicitud de confirmación fue enviada! Nos alegra mucho que puedas acompañarnos."
+        : "Gracias por avisarnos. Lamentamos que no puedas acompañarnos, pero agradecemos mucho tu respuesta.";
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      if (!form.reportValidity()) return;
+
+      const asistencia = form.querySelector(
+        'input[name="Asistencia"]:checked'
+      )?.value;
+
+      if (!asistencia) return;
+
+      if (asistencia === "Confirmo asistencia") {
+        const cantidad = Number(inputInvitados.value);
+
+        if (!Number.isInteger(cantidad) || cantidad < 1 || cantidad > 20) {
+          inputInvitados.setCustomValidity(
+            "Ingresa una cantidad entre 1 y 20."
+          );
+          inputInvitados.reportValidity();
+          return;
+        }
+      }
+
+      inputInvitados.setCustomValidity("");
+
+      if (asistencia === "No podré asistir") {
+        inputInvitados.value = "0";
+      }
+
+      btnEnviar.disabled = true;
+      btnEnviar.textContent = "Enviando...";
+
+      try {
+        const datos = new FormData(form);
+
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          body: datos
+        });
+
+        mostrarExito(asistencia);
+
+      } catch (error) {
+        console.error("Error al enviar:", error);
+        mostrarError();
+
+      } finally {
+        btnEnviar.disabled = false;
+        btnEnviar.textContent = "Aceptar";
+      }
+    });
+
+    document.getElementById("btnNuevaRespuesta").addEventListener("click", () => {
+      form.reset();
+      formularioContenido.style.display = "block";
+      mensajeExito.style.display = "none";
+      mensajeError.style.display = "none";
+    });
+
+    document.getElementById("btnReintentar").addEventListener("click", () => {
+      formularioContenido.style.display = "block";
+      mensajeError.style.display = "none";
+    });
+
+    // Ventana emergente de música, independiente del formulario.
+    const modalMusica = document.getElementById("modalMusica");
+    document.getElementById("abrirMusica").addEventListener("click", () => modalMusica.showModal());
+    document.getElementById("cerrarMusica").addEventListener("click", () => modalMusica.close());
+    modalMusica.addEventListener("click", event => {
+      if (event.target !== modalMusica) return;
+      const r = modalMusica.getBoundingClientRect();
+      if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) modalMusica.close();
+    });
+    const modalRegalos = document.getElementById("modalRegalos");
+    document.getElementById("abrirRegalos").addEventListener("click", () => modalRegalos.showModal());
+    document.getElementById("cerrarRegalos").addEventListener("click", () => modalRegalos.close());
+    modalRegalos.addEventListener("click", event => {
+      if (event.target !== modalRegalos) return;
+      const r = modalRegalos.getBoundingClientRect();
+      if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) modalRegalos.close();
+    });
+  </script>
+
+</body>
+</html>
